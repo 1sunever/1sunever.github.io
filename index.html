@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haibo Zhang | Zhejiang University</title>
+<meta name="description" content="Personal homepage: LLM inference systems and evaluation.">
+<style>
+  :root{
+    --ink:#1b1b1b;
+    --muted:#6a6a6a;
+    --line:#e2e0db;
+    --accent:#2f5d8a;
+    --bg:#fdfcfa;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+    font-size:16.5px;
+    line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:730px;margin:0 auto;padding:64px 24px 96px}
+
+  header{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+  .who{flex:1 1 320px;min-width:0}
+  h1{
+    font-family:Georgia,"Songti SC","Noto Serif SC",serif;
+    font-size:2.05rem;
+    line-height:1.2;
+    letter-spacing:.01em;
+    margin:0 0 6px;
+    font-weight:600;
+  }
+  .affil{color:var(--muted);font-size:.97rem;margin:0 0 2px}
+  .links{margin-top:14px;font-size:.94rem;color:var(--muted)}
+  .links a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(47,93,138,.28);padding-bottom:1px}
+  .links a:hover{border-bottom-color:var(--accent)}
+  .sep{color:#c9c6bf;margin:0 8px}
+
+  section{margin-top:46px}
+  h2{
+    font-family:Georgia,"Songti SC","Noto Serif SC",serif;
+    font-size:1.03rem;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink);
+    margin:0 0 16px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--line);
+  }
+  p{margin:0 0 14px}
+  p:last-child{margin-bottom:0}
+  a{color:var(--accent)}
+
+  ul.plain{list-style:none;padding:0;margin:0}
+  ul.plain li{position:relative;padding-left:18px;margin-bottom:9px;color:#2c2c2c}
+  ul.plain li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:#c2bfb7}
+
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .tag{
+    font-size:.83rem;
+    color:#42423f;
+    background:#f1efe9;
+    border:1px solid #e5e2da;
+    border-radius:999px;
+    padding:3px 11px;
+    white-space:nowrap;
+  }
+
+  .item{margin-bottom:26px}
+  .item:last-child{margin-bottom:0}
+  .item .top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .item .name{font-weight:600}
+  .item .name a{text-decoration:none;border-bottom:1px solid rgba(47,93,138,.28)}
+  .item .date{font-size:.85rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .item .desc{color:#3a3a37;margin:5px 0 8px;font-size:.98rem}
+  .item .facts{font-size:.9rem;color:var(--muted)}
+  .item .facts b{color:#2c2c2c;font-weight:600}
+
+  .pub{margin-bottom:16px;font-size:.98rem}
+  .pub .venue{color:var(--muted);font-style:italic}
+
+  footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);font-size:.85rem;color:#9a978f}
+
+  @media (max-width:560px){
+    .wrap{padding:44px 20px 72px}
+    h1{font-size:1.72rem}
+    body{font-size:16px}
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--ink:#e9e7e2;--muted:#9c9992;--line:#35332f;--accent:#8fb6d8;--bg:#151517}
+    body{background:var(--bg)}
+    .tag{background:#1e1e21;border-color:#2e2e31;color:#c9c6bf}
+    ul.plain li{color:#d3d1cb}
+    .item .desc{color:#c9c7c1}
+    .item .facts b{color:#e9e7e2}
+    ul.plain li::before{background:#4a4a4d}
+    .sep{color:#4a4a4d}
+    footer{color:#6f6d68}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="who">
+      <h1>Haibo Zhang</h1>
+      <p class="affil">Undergraduate Student, School of Earth Sciences</p>
+      <p class="affil">Zhejiang University, Hangzhou, China</p>
+      <div class="links">
+        <!-- TODO 2：把邮箱换成你要公开的那个（建议 @zju.edu.cn） -->
+        <a href="mailto:3250100074@zju.edu.cn">3250100074@zju.edu.cn</a>
+        <span class="sep">·</span>
+        <a href="https://github.com/1sunever">GitHub</a>
+        <!-- 拿到 ORCID 后取消下一行注释，并填入 16 位号码 -->
+        <!-- <span class="sep">·</span><a href="https://orcid.org/0009-0000-0000-0000">ORCID</a> -->
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>About</h2>
+    <p>I am an undergraduate at Zhejiang University. My interests lie in <strong>LLM inference systems</strong> and in <strong>how we measure language models</strong> — specifically, whether the evaluation pipelines we rely on are sampling the input space in a way that supports the claims made from them.</p>
+    <p>Most of what I know about systems comes from building things on a single 6&nbsp;GB laptop GPU and reporting the numbers honestly, including the ones that contradict the paper I was reproducing. I have also written the C++ concurrency and memory primitives underneath such systems from scratch, to understand what the abstractions cost.</p>
+  </section>
+
+  <section>
+    <h2>Research Interests</h2>
+    <div class="tags">
+      <span class="tag">LLM inference &amp; serving</span>
+      <span class="tag">Kernel-level optimization</span>
+      <span class="tag">Evaluation methodology</span>
+      <span class="tag">Sampling &amp; statistical validity</span>
+      <span class="tag">C++ systems</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Selected Projects</h2>
+
+    <div class="item">
+      <div class="top">
+        <span class="name"><a href="https://github.com/1sunever/llm-inference-lab">llm-inference-lab</a></span>
+        <span class="date">2026</span>
+      </div>
+      <p class="desc">Minimal, runnable implementations of four inference critical paths — FlashAttention, PagedAttention (with prefix caching), MoE, and speculative decoding — benchmarked end-to-end on a single 6&nbsp;GB consumer GPU (RTX 4050 Laptop, sm_89). The point is not to reproduce tutorials but to separate which claims hold at this scale from which are A100-only artifacts.</p>
+      <p class="facts">
+        FlashAttention: <b>4.1&nbsp;MB vs 532&nbsp;MB</b> attention memory at N=2048 (129×), throughput within ±20% of SDPA ·
+        PagedAttention: fragmentation <b>80.09% → 0.89%</b>, concurrent sequences <b>26.5 → 133.1</b> ·
+        MoE: <b>3.37×</b> faster than iso-parameter dense at N=2048 but <b>4.05×</b> slower at batch=1 ·
+        Speculative decoding: <b>91.5%</b> acceptance on code vs <b>4.4%</b> on prose
+      </p>
+    </div>
+
+    <div class="item">
+      <div class="top">
+        <span class="name"><a href="https://github.com/1sunever/cpp-infra-components">cpp-infra-components</a></span>
+        <span class="date">2026</span>
+      </div>
+      <p class="desc">A from-scratch C++ library of the primitives that sit under inference and storage systems, with no third-party dependencies: memory pool and atomic reference-counted smart pointer, blocking queue and thread pool, reader–writer lock and CAS-based lock-free stack, chained hash table, and an epoll + thread-pool server with length-prefixed framing to handle TCP packet coalescing.</p>
+    </div>
+  </section>
+
+  <!-- ===== TODO 3：论文被接收 / 上 arXiv 后再启用这一节，并把标题、作者、venue 填进去 =====
+  <section>
+    <h2>Publications</h2>
+    <div class="pub">
+      Paper title. <span class="venue">Under review, 2027.</span>
+    </div>
+  </section>
+  -->
+
+  <footer>
+    Last updated: December 2026.
+  </footer>
+
+</div>
+</body>
+</html>
